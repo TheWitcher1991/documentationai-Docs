@@ -1,0 +1,124 @@
+---
+title: Core Features of TheWitcher1991
+description: Explore the main capabilities for managing and organizing your project documentation effectively.
+---
+
+## Overview
+
+TheWitcher1991 provides powerful tools to streamline your documentation workflow. You organize content into folders, edit with rich formatting options, track changes via version control, and collaborate seamlessly with your team. These features ensure your project docs stay current and accessible.
+
+<Columns cols={2}>
+  <Card title="Document Organization" icon="folder" href="#document-organization">
+    Structure your docs with intuitive folders and navigation.
+  </Card>
+  <Card title="Editing Tools" icon="edit-3" href="#editing-tools">
+    Format content effortlessly with Markdown and visual editors.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Maintain history and rollback changes with built-in Git integration.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share, review, and co-edit docs in real-time.
+  </Card>
+</Columns>
+
+## Document Organization and Folders
+
+Create a hierarchical structure for your docs using folders. You nest pages deeply, like `/api/reference` or `/guides/quickstart`, to match your project layout.
+
+<Steps>
+  <Step title="Create a Folder" icon="plus">
+    Navigate to your workspace root. Click the <kbd>New Folder</kbd> button and name it, e.g., `user-guide`.
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Inside the folder, create new pages. Drag and drop to reorder or nest further.
+  </Step>
+  <Step title="Publish Changes" icon="globe">
+    Hit <kbd>Publish</kbd> to make folders live at `https://docs.example.com/project/user-guide`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use descriptive names like `v2.0-changelog` for versioned folders to keep history organized.
+</Callout>
+
+## Editing and Formatting Tools
+
+Edit docs with Markdown support or a WYSIWYG editor. Insert images, code blocks, and tables directly.
+
+<Tabs>
+  <Tab title="Markdown Editor" icon="code">
+    Write raw Markdown for precise control.
+
+````markdown
+# Welcome to TheWitcher1991
+
+You manage docs with folders and version control.
+
+## Quick Setup
+
+```bash
+npm install thewitcher1991
+thewitcher1991 init my-project
+```
+````
+  </Tab>
+  <Tab title="Visual Editor" icon="edit-3">
+    Drag-and-drop elements like images or embeds without code.
+  </Tab>
+</Tabs>
+
+## Version Control for Docs
+
+Integrate with Git to track every change. You commit edits, view diffs, and revert to previous versions.
+
+<CodeGroup tabs="CLI,API">
+````bash
+# Commit changes
+git add docs/
+git commit -m "Update API reference"
+git push origin main
+````
+
+````javascript
+// Via API
+await fetch('https://api.example.com/v1/repos/my-project/commits', {
+  method: 'POST',
+  headers: { Authorization: `Bearer ${YOUR_TOKEN}` },
+  body: JSON.stringify({ message: 'Update docs' })
+});
+````
+</CodeGroup>
+
+<Callout kind="info">
+  Enable auto-commits in settings to capture every edit without manual Git commands.
+</Callout>
+
+## Collaboration and Sharing Options
+
+Invite team members and generate shareable links. Set permissions for view, edit, or admin access.
+
+<Expandable title="Advanced Permissions" default-open="false">
+  Use role-based access:
+
+  | Role     | View | Edit | Admin |
+  |----------|------|------|-------|
+  | Viewer   | Yes  | No   | No    |
+  | Editor   | Yes  | Yes  | No    |
+  | Admin    | Yes  | Yes  | Yes   |
+</Expandable>
+
+Share via public URLs or embed previews. Real-time cursors show who edits what.
+
+```mermaid
+sequenceDiagram
+  participant U as User A
+  participant T as TheWitcher1991
+  participant U2 as User B
+  U->>T: Invite User B
+  T->>U2: Send Invite Link
+  U2->>T: Join & Edit
+  T->>U: Live Update
+```
+
+These features empower you to build scalable documentation hubs efficiently.

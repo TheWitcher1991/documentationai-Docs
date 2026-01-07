@@ -1,0 +1,103 @@
+---
+title: Introduction to TheWitcher1991
+description: Discover TheWitcher1991, a default documentation space for organizing and managing your project documentation with ease.
+---
+
+## Overview
+
+TheWitcher1991 provides a centralized space where you organize and manage all your project documentation. You create hierarchical structures, embed rich media, and collaborate seamlessly with your team. This default documentation hub scales with your projects, from simple READMEs to comprehensive guides.
+
+## Key Features
+
+TheWitcher1991 delivers powerful tools to streamline your documentation workflow.
+
+<Columns cols={3}>
+  <Card title="Hierarchical Organization" icon="folder-tree" href="#organization">
+    Build nested pages and sections to mirror your project structure. Navigate effortlessly with automatic table of contents.
+  </Card>
+  <Card title="Rich MDX Support" icon="file-text" href="#mdx-support">
+    Write in MDX with full JSX component integration. Embed code blocks, diagrams, and interactive elements directly.
+  </Card>
+  <Card title="Collaborative Editing" icon="users" href="#collaboration">
+    Invite team members for real-time edits. Track changes and maintain version history without external tools.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start with the primary brand color `{`{`#3B82F6`}`{`}` for buttons and headers to maintain visual consistency.
+</Callout>
+
+## Quick Start
+
+Get up and running in minutes. Follow these steps to create your first documentation space.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://dashboard.example.com` and create your account using email or GitHub.
+  </Step>
+  <Step title="Create Space" icon="plus">
+    Click "New Space" and name it "TheWitcher1991". Select the default template.
+  </Step>
+  <Step title="Add First Page" icon="file-plus">
+    Navigate to the root and create `introduction.mdx`. Use the MDX editor to add content.
+  </Step>
+  <Step title="Customize Branding" icon="palette">
+    Open settings and set your primary color to `{`{`#3B82F6`}`{`}`.
+  </Step>
+</Steps>
+
+## Brand Guidelines
+
+Maintain a consistent look across your documentation. Use the official brand color `{`{`#3B82F6`}`{`}` for primary elements.
+
+<CodeGroup tabs="CSS,JSX">
+  ```css
+  :root {
+    --primary-color: #3B82F6;
+  }
+
+  button {
+    background-color: var(--primary-color);
+    color: white;
+  }
+  ```
+  ```jsx
+  const theme = {
+    primary: '#3B82F6'
+  };
+
+  <button style={{ backgroundColor: theme.primary }}>
+    Get Started
+  </button>
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Branding" default-open="false">
+  For custom themes, override CSS variables in your space settings. Avoid deviating from `{`{`#3B82F6`}`{`}` for headers and links to preserve brand identity.
+
+  ```css
+  .header {
+    border-bottom: 2px solid #3B82F6;
+  }
+  ```
+</Expandable>
+
+## Next Steps
+
+Explore deeper topics to unlock TheWitcher1991's full potential.
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Dive into detailed setup and first project configuration.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your space with API keys and user roles.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Track updates and new features.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Ready to build? Head to the [Quickstart](/quickstart) for hands-on examples.
+</Callout>

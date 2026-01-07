@@ -1,0 +1,116 @@
+---
+title: Getting Started with TheWitcher1991
+description: Set up your account and create your first documentation project in minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser (Chrome, Firefox, Safari, or Edge)
+- An email address for account verification
+- Optional: Node.js `{>=18.0.0}` installed for CLI tools
+
+</Callout>
+
+## Create Your Account
+
+Sign up for TheWitcher1991 in under a minute.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Navigate to `https://dashboard.example.com` and click **Sign Up**.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email, create a strong password, and complete the CAPTCHA.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification link and click it to activate your account.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the dashboard and sign in with your credentials.
+  </Step>
+</Steps>
+
+## Create a New Documentation Space
+
+Once logged in, set up your first project space.
+
+<Steps>
+  <Step title="Select New Space" icon="plus">
+    Click the **New Space** button in the top-right corner.
+  </Step>
+  <Step title="Configure Space" icon="settings">
+    Enter a name like `MyProjectDocs`, select **MDX** as the format, and choose public or private visibility.
+  </Step>
+  <Step title="Generate Structure" icon="file-text">
+    TheWitcher1991 auto-generates a starter structure with `introduction.mdx` and `quickstart.mdx`.
+  </Step>
+</Steps>
+
+## Upload Initial Project Files
+
+Add your existing documentation files quickly.
+
+<Tabs>
+  <Tab title="Drag & Drop" icon="upload">
+    In your space dashboard, drag files like `api.mdx` or `changelog.mdx` into the upload zone.
+    
+    Supported formats: `.mdx`, `.md`, images (`.png`, `.jpg`), and assets.
+  </Tab>
+  <Tab title="CLI Upload" icon="terminal">
+    Install the CLI and upload via command line.
+    
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install -g @thewitcher1991/cli
+    ````
+    ````bash
+    yarn global add @thewitcher1991/cli
+    ````
+    </CodeGroup>
+    
+    ````bash
+    witcher1991 login --email your@email.com
+    witcher1991 space upload my-project-docs ./docs-folder
+    ````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use the CLI for bulk uploads from Git repos. Authenticate with `YOUR_API_KEY` from your dashboard settings.
+</Callout>
+
+## Basic Navigation Interface
+
+Familiarize yourself with the core interface.
+
+<Columns cols={3}>
+  <Card title="Sidebar" icon="menu" href="#sidebar">
+    Access spaces, files, and settings.
+  </Card>
+  <Card title="Editor" icon="edit-3" href="#editor">
+    Real-time MDX preview and collaboration.
+  </Card>
+  <Card title="Publish" icon="globe" href="#publish">
+    Deploy to a custom domain instantly.
+  </Card>
+</Columns>
+
+## Next Steps
+
+Explore advanced features.
+
+<Card title="API Authentication" icon="key" href="/authentication">
+  Integrate with your apps using API keys.
+</Card>
+
+<Card title="Customization" icon="palette" href="/configuration">
+  Theme your docs with brand color `#3B82F6`.
+</Card>
+
+<Callout kind="success">
+  Congratulations! Your first documentation space is live. Customize and publish now.
+</Callout>

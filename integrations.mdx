@@ -1,0 +1,170 @@
+---
+title: Integrations and Extensions
+description: Connect TheWitcher1991 with third-party tools to enhance your documentation workflow.
+---
+
+## Overview
+
+Connect TheWitcher1991 to your favorite tools to streamline documentation workflows. Integrate with version control for automatic syncs, embed dynamic content from external sources, set up webhooks for real-time updates, and build custom solutions via the API.
+
+<Columns cols={3}>
+  <Card title="Git Sync" icon="git-branch" href="#git-integration">
+    Link repositories for live documentation updates.
+  </Card>
+  <Card title="Embed Content" icon="file-text" href="#embedding-content">
+    Pull in Markdown, diagrams, or snippets from anywhere.
+  </Card>
+  <Card title="Webhooks & API" icon="zap" href="#webhooks-api">
+    Automate actions and extend functionality programmatically.
+  </Card>
+</Columns>
+
+## Git Integration
+
+Link TheWitcher1991 to Git repositories like GitHub or GitLab. Changes pushed to your repo automatically publish to documentation pages.
+
+<Steps>
+  <Step title="Connect Repository" icon="git-branch">
+    Navigate to Settings > Integrations in your dashboard at `https://dashboard.thewitcher1991.com`.
+    
+    Select "Git Sync" and authorize with your provider.
+  </Step>
+  <Step title="Configure Branch" icon="git-commit">
+    Choose the branch (e.g., `main`) and root path (e.g., `/docs`).
+    
+````markdown
+```yaml
+# .thewitcher1991.yml in repo root
+sync:
+  branch: main
+  path: /docs
+```
+````
+  </Step>
+  <Step title="Test Sync" icon="play">
+    Push a change and verify it appears in TheWitcher1991 within 60 seconds.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use a `docs/` folder structure for clean separation. Enable previews for pull requests.
+</Callout>
+
+## Embedding External Content
+
+Embed live content from third-party tools directly into your pages.
+
+<Tabs>
+  <Tab title="GitHub Gist" icon="github">
+    Embed code snippets with this URL format:
+    
+````markdown
+```markdown
+![GitHub Gist](https://gist.github.com/username/abc123def456)
+```
+````
+  </Tab>
+  <Tab title="Figma" icon="figma">
+    Use the embed code from Figma:
+    
+````jsx
+<iframe
+  src="https://www.figma.com/embed?embed_host=share&url=https://www.figma.com/file/ABC123"
+  width="100%"
+  height="600"
+/>
+````
+  </Tab>
+  <Tab title="Notion" icon="notion">
+    Copy the public embed link:
+    
+````markdown
+```markdown
+<div class="notion-embed" data-url="https://notion.so/abc123?v=xyz789"></div>
+```
+````
+  </Tab>
+</Tabs>
+
+## Webhooks for Automation
+
+Set up webhooks to trigger actions on events like page publishes or comments.
+
+<CodeGroup tabs="JavaScript,cURL">
+````javascript
+// Listen for webhook payload
+app.post('/webhook', (req, res) => {
+  const event = req.headers['x-thewitcher1991-event']; // e.g., "page.published"
+  const payload = req.body;
+  
+  if (event === 'page.published') {
+    console.log(`Page ${payload.page.slug} updated`);
+  }
+  
+  res.status(200).send('OK');
+});
+````
+````bash
+# Test webhook endpoint
+curl -X POST https://your-webhook-url.com/webhook \
+  -H "Content-Type: application/json" \
+  -H "X-TheWitcher1991-Event: page.published" \
+  -d '{"page": {"slug": "integrations"}}'
+````
+</CodeGroup>
+
+Configure in Settings > Webhooks with your endpoint URL: `https://your-webhook-url.com/webhook`.
+
+## API Access for Custom Integrations
+
+Build custom tools using the REST API at `https://api.thewitcher1991.com/v1`.
+
+<ParamField path="pages/:slug" param-type="GET" required="true">
+  Retrieve a published page.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`.
+</ParamField>
+
+<Request tabs="JavaScript,cURL">
+````javascript
+const response = await fetch('https://api.thewitcher1991.com/v1/pages/integrations', {
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY'
+  }
+});
+const page = await response.json();
+````
+````bash
+curl -H "Authorization: Bearer YOUR_API_KEY" \
+  https://api.thewitcher1991.com/v1/pages/integrations
+````
+</Request>
+
+<Response>
+````json
+{
+  "id": "page_abc123",
+  "slug": "integrations",
+  "title": "Integrations and Extensions",
+  "content": "..."
+}
+````
+</Response>
+
+<Callout kind="info">
+  Generate API keys in Settings > API. Rotate keys regularly for security.
+</Callout>
+
+<Expandable title="Advanced: Custom Webhook Events" default-open="false">
+  Listen for these events:
+  
+  | Event            | Description                  |
+  |------------------|------------------------------|
+  | `page.published` | New page version live       |
+  | `page.deleted`   | Page removed                |
+  | `comment.added`  | New comment on page         |
+  
+  Payload includes `spaceId`, `pageSlug`, and `userId`.
+</Expandable>
